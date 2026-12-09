@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if form.instance.id %}
+    <h1>Edit restaurant</h1>
+    {% else %}
+    <h1>Create Autrestauranthor</h1>
+    {% endif %}
+
+    <form method='post'>
+        {% csrf_token %}
+        {{form}}
+
+        {% if form.instance.id %}
+            <button>Edit restaurant</button>
+        {% else %}
+            <button>Create restaurant</button>
+        {% endif %}
+    </form>
+{% endblock content %}
+
